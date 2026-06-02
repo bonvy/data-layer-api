@@ -1,7 +1,7 @@
 package it.francesco.bonvecchio.api.client.com.massive;
 
 
-import it.francesco.bonvecchio.api.client.com.massive.models.dto.request.MassiveRequestParamDto;
+import it.francesco.bonvecchio.api.client.com.massive.models.dto.request.MassiveSearchTickersRequestParamDto;
 import it.francesco.bonvecchio.api.client.com.massive.models.dto.response.MassiveTickersResponseDto;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.*;
@@ -16,5 +16,5 @@ public interface MassiveApiClient {
 
     @GET
     @Path("/tickers")
-    MassiveTickersResponseDto fetchTickers(@BeanParam @Valid MassiveRequestParamDto massiveRequestParamDto);
+    MassiveTickersResponseDto fetchTickers(@BeanParam @Valid MassiveSearchTickersRequestParamDto massiveSearchTickersRequestParamDto);
 }

@@ -4,7 +4,7 @@ import it.francesco.bonvecchio.core.utils.markets.Market;
 import jakarta.ws.rs.QueryParam;
 
 
-public class MassiveRequestParamDto {
+public class MassiveSearchTickersRequestParamDto {
 
     @QueryParam("ticker")
     private String ticker;

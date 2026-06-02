@@ -1,6 +1,6 @@
 package it.francesco.bonvecchio.tickers.mappers;
 
-import it.francesco.bonvecchio.api.client.com.massive.models.dto.request.MassiveRequestParamDto;
+import it.francesco.bonvecchio.api.client.com.massive.models.dto.request.MassiveSearchTickersRequestParamDto;
 import it.francesco.bonvecchio.api.client.com.massive.models.dto.response.MassiveTickersResponseDto;
 import it.francesco.bonvecchio.core.utils.markets.Market;
 import it.francesco.bonvecchio.tickers.models.domain.SearchTickers;
@@ -18,7 +18,7 @@ public interface TickersMapper {
 
     SearchTickers mapTickersQueryParamDto(TickerQueryParamDto queryParamDto);
 
-    MassiveRequestParamDto mapMassiveRequestParamDto(SearchTickers searchTickers);
+    MassiveSearchTickersRequestParamDto mapMassiveRequestParamDto(SearchTickers searchTickers);
 
     List<Ticker> mapTickersMassiveResponseDto(List<MassiveTickersResponseDto.TickerResultDto> tickerResultDtos);
 
