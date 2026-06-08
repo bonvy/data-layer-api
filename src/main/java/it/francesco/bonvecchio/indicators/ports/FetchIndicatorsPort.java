@@ -5,5 +5,7 @@ import it.francesco.bonvecchio.indicators.models.domain.RetriveIndicators;
 
 public interface FetchIndicatorsPort {
 
-    FetchIndicatorsResult fetchIndicators(RetriveIndicators retriveIndicators);
+    FetchIndicatorsResult fetchSmaData(RetriveIndicators retriveIndicators);
+
+    FetchIndicatorsResult fetchEmaData(RetriveIndicators retriveIndicators);
 }

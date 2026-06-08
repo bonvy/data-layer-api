@@ -1,7 +1,7 @@
 package it.francesco.bonvecchio.indicators.adapters;
 
 import it.francesco.bonvecchio.api.client.com.massive.MassiveApiClient;
-import it.francesco.bonvecchio.indicators.mappers.SmaMapper;
+import it.francesco.bonvecchio.indicators.mappers.IndicatorsMapper;
 import it.francesco.bonvecchio.indicators.models.domain.FetchIndicatorsResult;
 import it.francesco.bonvecchio.indicators.models.domain.RetriveIndicators;
 import it.francesco.bonvecchio.indicators.ports.FetchIndicatorsPort;
@@ -15,25 +15,33 @@ import org.slf4j.LoggerFactory;
 class FetchIndicatorsAdapter implements FetchIndicatorsPort {
 
     private final MassiveApiClient massiveApiClient;
-    private final SmaMapper smaMapper;
+    private final IndicatorsMapper indicatorsMapper;
     private final Logger logger = LoggerFactory.getLogger(FetchIndicatorsAdapter.class);
-    public FetchIndicatorsAdapter(@RestClient MassiveApiClient massiveApiClient, SmaMapper smaMapper) {
+    public FetchIndicatorsAdapter(@RestClient MassiveApiClient massiveApiClient, IndicatorsMapper indicatorsMapper) {
         this.massiveApiClient = massiveApiClient;
-        this.smaMapper = smaMapper;
+        this.indicatorsMapper = indicatorsMapper;
     }
 
     @Override
-    public FetchIndicatorsResult fetchIndicators(RetriveIndicators retriveIndicators) {
+    public FetchIndicatorsResult fetchSmaData(RetriveIndicators retriveIndicators) {
+        return handleIndicators(retriveIndicators, (params)->massiveApiClient.fetchSmaIndicators(retriveIndicators.ticker(), params));
+    }
 
-        var dto = smaMapper.toMassiveTickerIndicatorRequestParamDto(retriveIndicators);
-        try{
-            var response = this.massiveApiClient.fetchTickerIndicator(retriveIndicators.ticker(), dto);
-            var model = smaMapper.toDomain(response);
-            return new FetchIndicatorsResult.Success(model);
-        } catch (WebApplicationException e) {
-            logger.error("Error while fetching indicators", e);
-            return new FetchIndicatorsResult.Failure(e.getMessage(), e.getResponse().getStatusInfo().toEnum());
-        }
+    @Override
+    public FetchIndicatorsResult fetchEmaData(RetriveIndicators retriveIndicators) {
+        return handleIndicators(retriveIndicators, (params)->massiveApiClient.fetchEmaIndicators(retriveIndicators.ticker(), params));
+    }
 
+
+        private FetchIndicatorsResult handleIndicators(RetriveIndicators retriveIndicators, RetrieveIndicators retrieveIndicators) {
+        var params = indicatorsMapper.toMassiveTickerIndicatorRequestParamDto(retriveIndicators);
+            try{
+                var response = retrieveIndicators.retrieveIndicators(params);
+                var model = indicatorsMapper.toDomain(response);
+                return new FetchIndicatorsResult.Success(model);
+            } catch (WebApplicationException e) {
+                logger.error("Error while fetching indicators", e);
+                return new FetchIndicatorsResult.Failure(e.getMessage(), e.getResponse().getStatusInfo().toEnum());
+            }
     }
 }

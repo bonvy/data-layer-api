@@ -3,7 +3,7 @@ package it.francesco.bonvecchio.api.client.com.massive;
 
 import it.francesco.bonvecchio.api.client.com.massive.models.dto.request.MassiveSearchTickersRequestParamDto;
 import it.francesco.bonvecchio.api.client.com.massive.models.dto.request.MassiveTickerIndicatorRequestParamDto;
-import it.francesco.bonvecchio.api.client.com.massive.models.dto.response.MassiveSmaResponseResponseDto;
+import it.francesco.bonvecchio.api.client.com.massive.models.dto.response.MassiveIndicatorsResponseResponseDto;
 import it.francesco.bonvecchio.api.client.com.massive.models.dto.response.MassiveTickersResponseDto;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -22,5 +22,10 @@ public interface MassiveApiClient {
 
     @GET
     @Path("/v1/indicators/sma/{ticker}")
-    MassiveSmaResponseResponseDto fetchTickerIndicator(@PathParam("ticker") @NonNull String ticker, @BeanParam MassiveTickerIndicatorRequestParamDto massiveTickerIndicatorRequestParamDto);
+    MassiveIndicatorsResponseResponseDto fetchSmaIndicators(@PathParam("ticker") @NonNull String ticker, @BeanParam MassiveTickerIndicatorRequestParamDto massiveTickerIndicatorRequestParamDto);
+
+    @GET
+    @Path("/v1/indicators/ema/{ticker}")
+    MassiveIndicatorsResponseResponseDto fetchEmaIndicators(@PathParam("ticker") @NonNull String ticker, @BeanParam MassiveTickerIndicatorRequestParamDto massiveTickerIndicatorRequestParamDto);
+
 }

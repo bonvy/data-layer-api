@@ -3,8 +3,8 @@ package it.francesco.bonvecchio.indicators.models.domain;
 
 import java.util.List;
 
-public record SmaReport(
+public record DataReport(
         List<StockAggregate> aggregates,
-        List<SmaValue> smaValues
+        List<SmaValue> values
 ) {
 }

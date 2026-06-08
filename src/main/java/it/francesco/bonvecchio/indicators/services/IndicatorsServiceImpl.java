@@ -15,7 +15,12 @@ class IndicatorsServiceImpl implements IndicatorsService{
     }
 
     @Override
-    public FetchIndicatorsResult fetchIndicators(RetriveIndicators retriveIndicators) {
-        return this.fetchIndicatorsPort.fetchIndicators(retriveIndicators);
+    public FetchIndicatorsResult fetchSmaData(RetriveIndicators retriveIndicators) {
+        return fetchIndicatorsPort.fetchSmaData(retriveIndicators);
+    }
+
+    @Override
+    public FetchIndicatorsResult fetchEmaData(RetriveIndicators retriveIndicators) {
+        return fetchIndicatorsPort.fetchEmaData(retriveIndicators);
     }
 }

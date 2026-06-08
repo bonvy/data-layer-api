@@ -6,13 +6,13 @@ import java.math.BigDecimal;
 import java.util.List;
 
 
-public record MassiveSmaResponseResponseDto(
-        @JsonProperty("results") SmaResults results,
+public record MassiveIndicatorsResponseResponseDto(
+        @JsonProperty("results") Results results,
         @JsonProperty("status") String status,
         @JsonProperty("request_id") String requestId,
         @JsonProperty("next_url") String nextUrl
 ) {
-    public record SmaResults(
+    public record Results(
             @JsonProperty("underlying") UnderlyingData underlying,
             @JsonProperty("values") List<IndicatorValue> values
     ) {}
