@@ -1,6 +1,7 @@
 package it.francesco.bonvecchio.tickers.models.dto.request;
 
 import it.francesco.bonvecchio.core.utils.markets.Market;
+import jakarta.ws.rs.DefaultValue;
 import jakarta.ws.rs.QueryParam;
 
 public class TickerQueryParamDto {
@@ -18,6 +19,7 @@ public class TickerQueryParamDto {
     private String type;
 
     @QueryParam("active")
+    @DefaultValue("true")
     private boolean active;
 
     public String getTicker() { return ticker; }
