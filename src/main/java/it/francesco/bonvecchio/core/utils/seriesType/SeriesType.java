@@ -24,12 +24,17 @@ public enum SeriesType {
     }
 
     @JsonCreator
-    public static SeriesType fromValue(String value) {
+    public static SeriesType fromString(String value) {
         return Arrays.stream(SeriesType.values())
                 .filter(seriesType -> seriesType.value.equalsIgnoreCase(value))
                 .findFirst().orElseThrow(() -> new IllegalArgumentException(
                         "Invalid SeriesType: " + value + ". Allowed: " +
                                 Arrays.toString(SeriesType.values())
                 ));
+    }
+
+    @Override
+    public String toString() {
+        return value;
     }
 }

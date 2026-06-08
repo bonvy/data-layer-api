@@ -27,7 +27,7 @@ public enum TimeSpan {
     }
 
     @JsonCreator
-    public static TimeSpan fromValue(String value) {
+    public static TimeSpan fromString(String value) {
 
         return Arrays.stream(TimeSpan.values())
                 .filter(m -> m.value.equalsIgnoreCase(value))
@@ -36,5 +36,10 @@ public enum TimeSpan {
                         "Invalid TimeSpan: " + value + ". Allowed: " +
                                 Arrays.toString(TimeSpan.values())
                 ));
+    }
+
+    @Override
+    public String toString() {
+        return value;
     }
 }

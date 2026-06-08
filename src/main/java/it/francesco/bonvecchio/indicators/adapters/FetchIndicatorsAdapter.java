@@ -7,6 +7,7 @@ import it.francesco.bonvecchio.indicators.models.domain.RetriveIndicators;
 import it.francesco.bonvecchio.indicators.ports.FetchIndicatorsPort;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.ws.rs.WebApplicationException;
+import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -16,7 +17,7 @@ class FetchIndicatorsAdapter implements FetchIndicatorsPort {
     private final MassiveApiClient massiveApiClient;
     private final SmaMapper smaMapper;
     private final Logger logger = LoggerFactory.getLogger(FetchIndicatorsAdapter.class);
-    public FetchIndicatorsAdapter(MassiveApiClient massiveApiClient,SmaMapper smaMapper) {
+    public FetchIndicatorsAdapter(@RestClient MassiveApiClient massiveApiClient, SmaMapper smaMapper) {
         this.massiveApiClient = massiveApiClient;
         this.smaMapper = smaMapper;
     }
@@ -26,7 +27,7 @@ class FetchIndicatorsAdapter implements FetchIndicatorsPort {
 
         var dto = smaMapper.toMassiveTickerIndicatorRequestParamDto(retriveIndicators);
         try{
-            var response = this.massiveApiClient.fetchTickerIndicator(dto);
+            var response = this.massiveApiClient.fetchTickerIndicator(retriveIndicators.ticker(), dto);
             var model = smaMapper.toDomain(response);
             return new FetchIndicatorsResult.Success(model);
         } catch (WebApplicationException e) {

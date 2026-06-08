@@ -8,6 +8,7 @@ import it.francesco.bonvecchio.api.client.com.massive.models.dto.response.Massiv
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
+import org.jspecify.annotations.NonNull;
 
 
 @RegisterRestClient(configKey = "massive-api")
@@ -16,10 +17,10 @@ import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
 public interface MassiveApiClient {
 
     @GET
-    @Path("/reference/tickers")
+    @Path("/v3/reference/tickers")
     MassiveTickersResponseDto fetchTickers(@BeanParam  MassiveSearchTickersRequestParamDto massiveSearchTickersRequestParamDto);
 
     @GET
-    @Path("/v1/indicators/sma/ticker")
-    MassiveSmaResponseResponseDto fetchTickerIndicator(@BeanParam MassiveTickerIndicatorRequestParamDto massiveTickerIndicatorRequestParamDto);
+    @Path("/v1/indicators/sma/{ticker}")
+    MassiveSmaResponseResponseDto fetchTickerIndicator(@PathParam("ticker") @NonNull String ticker, @BeanParam MassiveTickerIndicatorRequestParamDto massiveTickerIndicatorRequestParamDto);
 }

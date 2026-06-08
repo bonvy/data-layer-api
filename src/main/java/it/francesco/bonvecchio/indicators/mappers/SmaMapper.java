@@ -8,6 +8,7 @@ import it.francesco.bonvecchio.indicators.models.domain.RetriveIndicators;
 import it.francesco.bonvecchio.indicators.models.domain.SmaReport;
 import it.francesco.bonvecchio.indicators.models.domain.SmaValue;
 import it.francesco.bonvecchio.indicators.models.domain.StockAggregate;
+import it.francesco.bonvecchio.indicators.models.dto.RetrieveIndicatorsQueryDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
@@ -17,10 +18,6 @@ import java.time.Instant;
 @Mapper(componentModel = "jakarta")
 public interface SmaMapper {
 
-    @Mapping(source = "status", target = "status")
-    @Mapping(source = "requestId", target = "requestId")
-    @Mapping(source = "nextUrl", target = "nextUrl")
-    @Mapping(source = "results.underlying.url", target = "underlyingUrl")
     @Mapping(source = "results.underlying.aggregates", target = "aggregates")
     @Mapping(source = "results.values", target = "smaValues")
     SmaReport toDomain(MassiveSmaResponseResponseDto dto);
@@ -34,6 +31,9 @@ public interface SmaMapper {
     SmaValue toSmaValue(MassiveSmaResponseResponseDto.IndicatorValue dto);
 
     MassiveTickerIndicatorRequestParamDto toMassiveTickerIndicatorRequestParamDto(RetriveIndicators retriveIndicators);
+
+    @Mapping(target = "ticker", expression = "java(ticker)")
+    RetriveIndicators  toRetriveIndicatorsFromDto(String ticker, RetrieveIndicatorsQueryDto dto);
 
     @Named("mapLongToInstant")
     default Instant mapLongToInstant(long timestamp) {

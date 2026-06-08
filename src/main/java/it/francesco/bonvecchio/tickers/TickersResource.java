@@ -9,7 +9,7 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
-@Path("tickers/search")
+@Path("/tickers/search")
 @Produces(MediaType.APPLICATION_JSON)
 class TickersResource {
 
@@ -25,7 +25,7 @@ class TickersResource {
     public Response retriveTickers(@BeanParam @Valid TickerQueryParamDto tickerQueryParamDto) {
         var searchTicker = tickersMapper.mapTickersQueryParamDto(tickerQueryParamDto);
         return switch (tickersService.fetchTickers(searchTicker)){
-            case FetchTickersResult.Found(var tickers) -> Response.accepted(tickersMapper.mapRetrivedTickersDto(tickers)).build();
+            case FetchTickersResult.Found(var tickers) -> Response.ok(tickersMapper.mapRetrivedTickersDto(tickers)).build();
             case FetchTickersResult.BadRequest(var searchTickers) -> Response.status(Response.Status.BAD_REQUEST).build();
         };
     }

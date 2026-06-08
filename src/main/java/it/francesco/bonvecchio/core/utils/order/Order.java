@@ -21,9 +21,12 @@ public enum Order {
     }
 
     @JsonCreator
-    public static Order fromValue(String value) {
+    public static Order fromString(String value) {
         return Arrays.stream(Order.values()).filter(order -> order.value.equalsIgnoreCase(value)).findFirst().orElseThrow(() -> new IllegalArgumentException("Invalid Order: " + value + ". Allowed: " + Arrays.toString(Order.values())));
     }
 
-
+    @Override
+    public String toString() {
+        return value;
+    }
 }

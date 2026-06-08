@@ -33,4 +33,9 @@ public enum Market {
                                 Arrays.toString(Market.values())
                 ));
     }
+
+    @Override
+    public String toString() {
+        return value;
+    }
 }
