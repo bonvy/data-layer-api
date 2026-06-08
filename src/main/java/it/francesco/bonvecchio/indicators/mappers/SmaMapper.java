@@ -27,7 +27,7 @@ public interface SmaMapper {
     StockAggregate toStockAggregate(MassiveSmaResponseResponseDto.Aggregate dto);
 
     @Mapping(source = "timestamp", target = "timestamp", qualifiedByName = "mapLongToInstant")
-    @Mapping(source = "value", target = "macdValue")
+    @Mapping(source = "value", target = "smaValue")
     SmaValue toSmaValue(MassiveSmaResponseResponseDto.IndicatorValue dto);
 
     MassiveTickerIndicatorRequestParamDto toMassiveTickerIndicatorRequestParamDto(RetriveIndicators retriveIndicators);

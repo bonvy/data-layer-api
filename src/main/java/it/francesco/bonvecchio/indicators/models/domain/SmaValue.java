@@ -5,6 +5,6 @@ import java.math.BigDecimal;
 import java.time.Instant;
 
 public record SmaValue(Instant timestamp,
-                       BigDecimal macdValue
+                       BigDecimal smaValue
 ) {
 }
