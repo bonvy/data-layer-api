@@ -22,13 +22,19 @@ class IndicatorsResource {
     }
 
     @GET
-    @Path("/{ticker}")
-    public Response retrieveIndicates(@PathParam("ticker") String ticker, @BeanParam @Valid RetrieveIndicatorsQueryDto dto) {
+    @Path("sma/{ticker}")
+    public Response getSmaData(@PathParam("ticker") String ticker, @BeanParam @Valid RetrieveIndicatorsQueryDto dto) {
         var retriveInd = smaMapper.toRetriveIndicatorsFromDto(ticker, dto);
         return switch (this.indicatorsService.fetchIndicators(retriveInd)){
             case FetchIndicatorsResult.Success(var data) -> Response.ok(data).build();
             case FetchIndicatorsResult.Failure(var message, var status) -> Response.status(status).build();
         };
+    }
+
+    @GET
+    @Path("ema/{ticker}")
+    public Response getEmaData(@PathParam("ticker") String ticker, @BeanParam @Valid RetrieveIndicatorsQueryDto dto){
+        return Response.status(Response.Status.NOT_IMPLEMENTED).build();
     }
 
 }
