@@ -1,6 +1,6 @@
 package it.francesco.bonvecchio.infrastructure.client.massive.dto.request;
 
-import it.francesco.bonvecchio.shared.domain.Market;
+import it.francesco.bonvecchio.domain.model.Market;
 import jakarta.ws.rs.QueryParam;
 
 

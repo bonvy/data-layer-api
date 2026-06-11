@@ -18,38 +18,41 @@ The Massive API key must be available as the `MASSIVE_API_KEY` environment varia
 
 ## Architecture
 
-Hexagonal (ports & adapters), organized per feature under `it.francesco.bonvecchio`:
+Hexagonal (ports & adapters), organized layer-first under `it.francesco.bonvecchio` —
+a single `domain`/`application`/`infrastructure` tree shared by all features (tickers,
+indicators, aggregates, market, corporate actions, news, fundamentals):
 
 ```
-shared/domain                    Jackson-serializable enums shared across features
-                                 (AdjustmentType, Market, Order, SeriesType, TimeSpan),
-                                 each with fromString/@JsonCreator + @JsonValue
-infrastructure/client/massive    MassiveApiClient (MicroProfile REST client,
-                                 configKey "massive-api") + dto/{request,response}
-<feature>/                       tickers, indicators, aggregates, market,
-                                 corporateactions, news, fundamentals
-├── domain/model                 Domain records; results are sealed interfaces with
-│                                record variants (FetchTickersResult.Found/BadRequest,
-│                                FetchIndicatorsResult.Success/Failure)
-├── domain/port/in               Use case interface (TickersUseCase, IndicatorsUseCase)
-├── domain/port/out              Outbound port (FetchTickersPort, FetchIndicatorsPort)
-├── application                  Use case impl (TickersService, IndicatorsService),
-│                                @ApplicationScoped, delegates to the out-port
-└── infrastructure
-    ├── web                      JAX-RS resource + query/response DTOs + web MapStruct
-    │                            mapper; resources switch-pattern-match the sealed
-    │                            result into an HTTP Response
-    └── massive                  Adapter implementing the out-port; calls
-                                 MassiveApiClient and maps via the massive MapStruct
-                                 mapper; catches WebApplicationException and turns it
+domain
+├── model                        All domain records, commands (Retrieve*/Search*) and
+│                                sealed result interfaces with record variants
+│                                (FetchTickersResult.Found/BadRequest, everything else
+│                                Fetch*Result.Success/Failure), plus the Jackson-
+│                                serializable enums (AdjustmentType, Market, Order,
+│                                SeriesType, TimeSpan), each with fromString/
+│                                @JsonCreator + @JsonValue
+└── port
+    ├── in                       Use case interfaces (*UseCase, one per feature)
+    └── out                      Outbound ports (Fetch*Port, one per feature)
+application                      Use case impls (*Service), @ApplicationScoped,
+                                 delegate to the out-port
+infrastructure
+├── client/massive               MassiveApiClient (MicroProfile REST client,
+│                                configKey "massive-api") + dto/{request,response}
+├── web                          JAX-RS resources + query DTOs (web/dto) + web
+│                                MapStruct mappers; resources switch-pattern-match
+│                                the sealed result into an HTTP Response
+└── massive                      Adapters implementing the out-ports; call
+                                 MassiveApiClient and map via the massive MapStruct
+                                 mappers; catch WebApplicationException and turn it
                                  into the failure result variant
 ```
 
 Mappers are MapStruct interfaces with `@Mapper(componentModel = "jakarta")`, split per direction: web mappers (inbound DTOs ↔ domain) live in `infrastructure/web`, massive mappers (Massive DTOs ↔ domain) in `infrastructure/massive`. Generated `*Impl` classes are CDI beans and can also be instantiated directly (`new TickersMassiveMapperImpl()`) in unit tests.
 
-### Adding a new indicator or feature endpoint
+### Adding a new endpoint
 
-Follow the existing `sma`/`ema` pattern in `indicators`: add the call to `MassiveApiClient`, extend `FetchIndicatorsPort` + `IndicatorsUseCase` + the application service + the massive adapter (it routes through a shared `handleIndicators` helper taking a `Function`), and add a resource method mapping the sealed result to a `Response`.
+No new packages — add classes into the existing layer packages. Follow the existing pattern (e.g. `sma`/`ema` indicators): add request/response DTOs and the call to `MassiveApiClient` (`infrastructure/client/massive`), domain records + sealed result in `domain/model`, extend (or add) the use case in `domain/port/in` and the port in `domain/port/out`, the service in `application`, the adapter + MapStruct mapper in `infrastructure/massive`, and a resource method in `infrastructure/web` mapping the sealed result to a `Response`.
 
 ## Testing conventions
 

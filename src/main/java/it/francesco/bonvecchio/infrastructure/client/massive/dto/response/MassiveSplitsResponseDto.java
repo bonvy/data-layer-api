@@ -1,7 +1,7 @@
 package it.francesco.bonvecchio.infrastructure.client.massive.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import it.francesco.bonvecchio.shared.domain.AdjustmentType;
+import it.francesco.bonvecchio.domain.model.AdjustmentType;
 
 import java.math.BigDecimal;
 import java.util.List;

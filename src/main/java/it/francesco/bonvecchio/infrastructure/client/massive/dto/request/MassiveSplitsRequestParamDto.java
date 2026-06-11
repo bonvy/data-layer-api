@@ -1,6 +1,6 @@
 package it.francesco.bonvecchio.infrastructure.client.massive.dto.request;
 
-import it.francesco.bonvecchio.shared.domain.AdjustmentType;
+import it.francesco.bonvecchio.domain.model.AdjustmentType;
 import jakarta.ws.rs.QueryParam;
 
 public class MassiveSplitsRequestParamDto {

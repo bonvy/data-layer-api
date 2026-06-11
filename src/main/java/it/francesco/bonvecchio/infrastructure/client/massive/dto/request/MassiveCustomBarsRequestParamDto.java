@@ -1,6 +1,6 @@
 package it.francesco.bonvecchio.infrastructure.client.massive.dto.request;
 
-import it.francesco.bonvecchio.shared.domain.Order;
+import it.francesco.bonvecchio.domain.model.Order;
 import jakarta.ws.rs.QueryParam;
 
 public class MassiveCustomBarsRequestParamDto {

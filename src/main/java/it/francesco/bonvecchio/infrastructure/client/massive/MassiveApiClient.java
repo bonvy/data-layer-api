@@ -26,7 +26,7 @@ import it.francesco.bonvecchio.infrastructure.client.massive.dto.response.Massiv
 import it.francesco.bonvecchio.infrastructure.client.massive.dto.response.MassiveTickerOverviewResponseDto;
 import it.francesco.bonvecchio.infrastructure.client.massive.dto.response.MassiveTickerTypesResponseDto;
 import it.francesco.bonvecchio.infrastructure.client.massive.dto.response.MassiveTickersResponseDto;
-import it.francesco.bonvecchio.shared.domain.TimeSpan;
+import it.francesco.bonvecchio.domain.model.TimeSpan;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;

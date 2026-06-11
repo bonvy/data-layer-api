@@ -1,8 +1,8 @@
 package it.francesco.bonvecchio.infrastructure.client.massive.dto.request;
 
-import it.francesco.bonvecchio.shared.domain.Order;
-import it.francesco.bonvecchio.shared.domain.SeriesType;
-import it.francesco.bonvecchio.shared.domain.TimeSpan;
+import it.francesco.bonvecchio.domain.model.Order;
+import it.francesco.bonvecchio.domain.model.SeriesType;
+import it.francesco.bonvecchio.domain.model.TimeSpan;
 import jakarta.ws.rs.QueryParam;
 
 public class MassiveTickerMacdRequestParamDto {
