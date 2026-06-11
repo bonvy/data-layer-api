@@ -1,0 +1,387 @@
+{
+  "info": {
+    "name": "core-api-finance-data",
+    "description": "All endpoints of the data-layer-api Quarkus service (fronts the Massive free tier). Run the service with ./mvnw quarkus:dev (default port 8080). Disabled query params are optional filters — enable as needed.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "ticker",
+      "value": "AAPL",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Tickers",
+      "item": [
+        {
+          "name": "Search tickers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/tickers/search?search=apple&active=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["tickers", "search"],
+              "query": [
+                { "key": "search", "value": "apple", "description": "Free-text search on ticker name" },
+                { "key": "active", "value": "true", "description": "Default true" },
+                { "key": "ticker", "value": "{{ticker}}", "disabled": true, "description": "Exact ticker symbol" },
+                { "key": "market", "value": "stocks", "disabled": true, "description": "stocks | crypto | fx | otc | indices" },
+                { "key": "type", "value": "CS", "disabled": true, "description": "Ticker type code, e.g. CS, ETF" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ticker types",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/tickers/types",
+              "host": ["{{baseUrl}}"],
+              "path": ["tickers", "types"],
+              "query": [
+                { "key": "assetClass", "value": "stocks", "disabled": true, "description": "stocks | options | crypto | fx | indices" },
+                { "key": "locale", "value": "us", "disabled": true, "description": "us | global" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ticker overview",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/tickers/{{ticker}}/overview",
+              "host": ["{{baseUrl}}"],
+              "path": ["tickers", "{{ticker}}", "overview"],
+              "query": [
+                { "key": "date", "value": "2026-06-01", "disabled": true, "description": "Point-in-time date (yyyy-MM-dd)" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Related tickers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/tickers/{{ticker}}/related",
+              "host": ["{{baseUrl}}"],
+              "path": ["tickers", "{{ticker}}", "related"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Indicators",
+      "item": [
+        {
+          "name": "SMA",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/indicators/fetch/sma/{{ticker}}?timeSpan=day&adjusted=true&window=50&seriesType=close&order=desc&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["indicators", "fetch", "sma", "{{ticker}}"],
+              "query": [
+                { "key": "timeSpan", "value": "day", "description": "minute | hour | day | week | month | quarter | year" },
+                { "key": "adjusted", "value": "true" },
+                { "key": "window", "value": "50", "description": "Window size in timeSpan units" },
+                { "key": "seriesType", "value": "close", "description": "open | high | low | close" },
+                { "key": "order", "value": "desc", "description": "asc | desc" },
+                { "key": "limit", "value": "10" },
+                { "key": "expandUnderlying", "value": "true", "disabled": true, "description": "Include underlying aggregates" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "EMA",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/indicators/fetch/ema/{{ticker}}?timeSpan=day&adjusted=true&window=50&seriesType=close&order=desc&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["indicators", "fetch", "ema", "{{ticker}}"],
+              "query": [
+                { "key": "timeSpan", "value": "day", "description": "minute | hour | day | week | month | quarter | year" },
+                { "key": "adjusted", "value": "true" },
+                { "key": "window", "value": "50", "description": "Window size in timeSpan units" },
+                { "key": "seriesType", "value": "close", "description": "open | high | low | close" },
+                { "key": "order", "value": "desc", "description": "asc | desc" },
+                { "key": "limit", "value": "10" },
+                { "key": "expandUnderlying", "value": "true", "disabled": true, "description": "Include underlying aggregates" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "RSI",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/indicators/fetch/rsi/{{ticker}}?timeSpan=day&adjusted=true&window=14&seriesType=close&order=desc&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["indicators", "fetch", "rsi", "{{ticker}}"],
+              "query": [
+                { "key": "timeSpan", "value": "day", "description": "minute | hour | day | week | month | quarter | year" },
+                { "key": "adjusted", "value": "true" },
+                { "key": "window", "value": "14", "description": "Window size in timeSpan units" },
+                { "key": "seriesType", "value": "close", "description": "open | high | low | close" },
+                { "key": "order", "value": "desc", "description": "asc | desc" },
+                { "key": "limit", "value": "10" },
+                { "key": "expandUnderlying", "value": "true", "disabled": true, "description": "Include underlying aggregates" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "MACD",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/indicators/fetch/macd/{{ticker}}?timeSpan=day&adjusted=true&shortWindow=12&longWindow=26&signalWindow=9&seriesType=close&order=desc&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["indicators", "fetch", "macd", "{{ticker}}"],
+              "query": [
+                { "key": "timeSpan", "value": "day", "description": "minute | hour | day | week | month | quarter | year" },
+                { "key": "adjusted", "value": "true" },
+                { "key": "shortWindow", "value": "12" },
+                { "key": "longWindow", "value": "26" },
+                { "key": "signalWindow", "value": "9" },
+                { "key": "seriesType", "value": "close", "description": "open | high | low | close" },
+                { "key": "order", "value": "desc", "description": "asc | desc" },
+                { "key": "limit", "value": "10" },
+                { "key": "expandUnderlying", "value": "true", "disabled": true, "description": "Include underlying aggregates" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Aggregates",
+      "item": [
+        {
+          "name": "Custom bars (range)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/aggregates/bars/{{ticker}}/range/1/day/2026-01-01/2026-01-31?adjusted=true&sort=asc&limit=100",
+              "host": ["{{baseUrl}}"],
+              "path": ["aggregates", "bars", "{{ticker}}", "range", "1", "day", "2026-01-01", "2026-01-31"],
+              "query": [
+                { "key": "adjusted", "value": "true", "description": "Default true" },
+                { "key": "sort", "value": "asc", "description": "asc | desc" },
+                { "key": "limit", "value": "100" }
+              ]
+            },
+            "description": "Path: /aggregates/bars/{ticker}/range/{multiplier}/{timespan}/{from}/{to} — timespan: minute|hour|day|week|month|quarter|year, dates yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "Previous day bar",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/aggregates/bars/{{ticker}}/previous?adjusted=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["aggregates", "bars", "{{ticker}}", "previous"],
+              "query": [
+                { "key": "adjusted", "value": "true", "description": "Default true" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daily open/close",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/aggregates/daily/{{ticker}}/2026-06-01?adjusted=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["aggregates", "daily", "{{ticker}}", "2026-06-01"],
+              "query": [
+                { "key": "adjusted", "value": "true", "description": "Default true" }
+              ]
+            },
+            "description": "Path: /aggregates/daily/{ticker}/{date} — date yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "Grouped daily bars",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/aggregates/grouped/2026-06-01?adjusted=true&includeOtc=false",
+              "host": ["{{baseUrl}}"],
+              "path": ["aggregates", "grouped", "2026-06-01"],
+              "query": [
+                { "key": "adjusted", "value": "true", "description": "Default true" },
+                { "key": "includeOtc", "value": "false" }
+              ]
+            },
+            "description": "Path: /aggregates/grouped/{date} — whole US stocks market for one day"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Market",
+      "item": [
+        {
+          "name": "Exchanges",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/market/exchanges",
+              "host": ["{{baseUrl}}"],
+              "path": ["market", "exchanges"],
+              "query": [
+                { "key": "assetClass", "value": "stocks", "disabled": true, "description": "stocks | options | crypto | fx | futures" },
+                { "key": "locale", "value": "us", "disabled": true, "description": "us | global" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Market status (now)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/market/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["market", "status"]
+            }
+          }
+        },
+        {
+          "name": "Upcoming market holidays",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/market/holidays",
+              "host": ["{{baseUrl}}"],
+              "path": ["market", "holidays"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Corporate actions",
+      "item": [
+        {
+          "name": "Splits",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/corporate-actions/splits?ticker={{ticker}}&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["corporate-actions", "splits"],
+              "query": [
+                { "key": "ticker", "value": "{{ticker}}" },
+                { "key": "limit", "value": "10", "description": "Default 100, max 5000" },
+                { "key": "executionDate", "value": "2020-08-31", "disabled": true, "description": "yyyy-MM-dd" },
+                { "key": "adjustmentType", "value": "forward_split", "disabled": true, "description": "forward_split | reverse_split | stock_dividend" },
+                { "key": "sort", "value": "execution_date.desc", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Dividends",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/corporate-actions/dividends?ticker={{ticker}}&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["corporate-actions", "dividends"],
+              "query": [
+                { "key": "ticker", "value": "{{ticker}}" },
+                { "key": "limit", "value": "10" },
+                { "key": "exDividendDate", "value": "2026-02-10", "disabled": true, "description": "yyyy-MM-dd" },
+                { "key": "frequency", "value": "4", "disabled": true, "description": "Payouts per year (e.g. 4 = quarterly)" },
+                { "key": "distributionType", "value": "regular", "disabled": true },
+                { "key": "sort", "value": "ex_dividend_date.desc", "disabled": true }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "News",
+      "item": [
+        {
+          "name": "Ticker news",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/news?ticker={{ticker}}&order=desc&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["news"],
+              "query": [
+                { "key": "ticker", "value": "{{ticker}}" },
+                { "key": "order", "value": "desc", "description": "asc | desc" },
+                { "key": "limit", "value": "10", "description": "Default 10, max 1000" },
+                { "key": "publishedUtc", "value": "2026-06-01", "disabled": true, "description": "yyyy-MM-dd" },
+                { "key": "sort", "value": "published_utc", "disabled": true }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fundamentals",
+      "item": [
+        {
+          "name": "Short interest",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/fundamentals/short-interest?ticker={{ticker}}&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["fundamentals", "short-interest"],
+              "query": [
+                { "key": "ticker", "value": "{{ticker}}" },
+                { "key": "limit", "value": "10", "description": "Default 10, max 50000" },
+                { "key": "daysToCover", "value": "2.5", "disabled": true },
+                { "key": "settlementDate", "value": "2026-05-29", "disabled": true, "description": "yyyy-MM-dd" },
+                { "key": "avgDailyVolume", "value": "50000000", "disabled": true },
+                { "key": "sort", "value": "ticker.asc", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Short volume",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/fundamentals/short-volume?ticker={{ticker}}&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["fundamentals", "short-volume"],
+              "query": [
+                { "key": "ticker", "value": "{{ticker}}" },
+                { "key": "limit", "value": "10" },
+                { "key": "date", "value": "2026-06-01", "disabled": true, "description": "yyyy-MM-dd" },
+                { "key": "shortVolumeRatio", "value": "0.4", "disabled": true },
+                { "key": "sort", "value": "date.desc", "disabled": true }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
